@@ -22,7 +22,6 @@ class TestCourierHelpers:
     """Тесты для процедурных хелперов."""
 
     def test_get_courier_by_id(self):
-        """Получение курьера с id=1 (зашит в fake_api)."""
         courier = get_courier_by_id(1)
         assert courier["id"] == 1
         assert courier["first_name"] == "Иван"
@@ -34,7 +33,7 @@ class TestCourierHelpers:
         assert result["first_name"] == "Мария"
 
     def test_get_nonexistent_courier_raises(self):
-        """Запрос несуществующего курьера вызывает ошибку 404."""
+        
         with pytest.raises(requests.exceptions.HTTPError):
             get_courier_by_id(99999)
 
